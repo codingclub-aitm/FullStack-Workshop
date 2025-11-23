@@ -19,29 +19,29 @@ Each path() explicitly shows what function handles each URL.
 """
 
 urlpatterns = [
-    # List all todos
-    # GET /api/todos/
-    path('todos/', views.todo_list, name='todo-list'),
+    # Get all todos
+    # GET /api/get_todos/
+    path('get_todos/', views.get_todos, name='get-todos'),
 
     # Create a new todo
-    # POST /api/todos/create/
-    path('todos/create/', views.todo_create, name='todo-create'),
+    # POST /api/create_todo/
+    path('create_todo/', views.create_todo, name='create-todo'),
 
     # Get a specific todo by ID
-    # GET /api/todos/1/
-    path('todos/<int:pk>/', views.todo_retrieve, name='todo-retrieve'),
+    # GET /api/get_todo/1/
+    path('get_todo/<int:pk>/', views.get_todo, name='get-todo'),
 
     # Update entire todo (requires all fields)
-    # PUT /api/todos/1/update/
-    path('todos/<int:pk>/update/', views.todo_update, name='todo-update'),
+    # PUT /api/update_todo/1/
+    path('update_todo/<int:pk>/', views.update_todo, name='update-todo'),
 
     # Partially update todo (only changed fields)
-    # PATCH /api/todos/1/partial/
-    path('todos/<int:pk>/partial/', views.todo_partial_update, name='todo-partial'),
+    # PATCH /api/partial_update_todo/1/
+    path('partial_update_todo/<int:pk>/', views.partial_update_todo, name='partial-update-todo'),
 
     # Delete a todo
-    # DELETE /api/todos/1/delete/
-    path('todos/<int:pk>/delete/', views.todo_destroy, name='todo-destroy'),
+    # DELETE /api/delete_todo/1/
+    path('delete_todo/<int:pk>/', views.delete_todo, name='delete-todo'),
 ]
 
 """
@@ -50,9 +50,9 @@ Understanding the URL Patterns
 <int:pk> - Captures an integer from the URL and passes it as 'pk' parameter
 
 Example:
-  URL: /api/todos/5/update/
-  → Calls: views.todo_update(request, pk=5)
+  URL: /api/update_todo/5/
+  → Calls: views.update_todo(request, pk=5)
 
-name='todo-list' - Gives this URL a name for reverse lookups
+name='get-todos' - Gives this URL a name for reverse lookups
   (useful for generating URLs in templates or redirects)
 """

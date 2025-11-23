@@ -16,11 +16,11 @@ from .serializers import TodoSerializer
 
 
 @api_view(['GET'])
-def todo_list(request):
+def get_todos(request):
     """
-    List all todos
+    Get all todos
 
-    Endpoint: GET /api/todos/
+    Endpoint: GET /api/get_todos/
 
     What this does:
     ---------------
@@ -45,11 +45,11 @@ def todo_list(request):
 
 
 @api_view(['POST'])
-def todo_create(request):
+def create_todo(request):
     """
     Create a new todo
 
-    Endpoint: POST /api/todos/create/
+    Endpoint: POST /api/create_todo/
 
     Request Body:
     {
@@ -79,11 +79,11 @@ def todo_create(request):
 
 
 @api_view(['GET'])
-def todo_retrieve(request, pk):
+def get_todo(request, pk):
     """
     Get a specific todo by ID
 
-    Endpoint: GET /api/todos/{id}/
+    Endpoint: GET /api/get_todo/{id}/
 
     Parameters:
     -----------
@@ -109,11 +109,11 @@ def todo_retrieve(request, pk):
 
 
 @api_view(['PUT'])
-def todo_update(request, pk):
+def update_todo(request, pk):
     """
     Update entire todo (all fields required)
 
-    Endpoint: PUT /api/todos/{id}/update/
+    Endpoint: PUT /api/update_todo/{id}/
 
     Request Body:
     {
@@ -143,11 +143,11 @@ def todo_update(request, pk):
 
 
 @api_view(['PATCH'])
-def todo_partial_update(request, pk):
+def partial_update_todo(request, pk):
     """
     Partially update todo (only send fields you want to change)
 
-    Endpoint: PATCH /api/todos/{id}/partial/
+    Endpoint: PATCH /api/partial_update_todo/{id}/
 
     Request Body Examples:
     {"completed": true}  # Only update completed status
@@ -174,11 +174,11 @@ def todo_partial_update(request, pk):
 
 
 @api_view(['DELETE'])
-def todo_destroy(request, pk):
+def delete_todo(request, pk):
     """
     Delete a todo
 
-    Endpoint: DELETE /api/todos/{id}/delete/
+    Endpoint: DELETE /api/delete_todo/{id}/
 
     What this does:
     ---------------

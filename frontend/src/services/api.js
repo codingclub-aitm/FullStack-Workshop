@@ -44,7 +44,7 @@ const api = axios.create({
  */
 export const getAllTodos = async () => {
   try {
-    const response = await api.get('/todos/');
+    const response = await api.get('/get_todos/');
     return response.data;
   } catch (error) {
     console.error('Error fetching todos:', error);
@@ -65,7 +65,7 @@ export const getAllTodos = async () => {
  */
 export const createTodo = async (todoData) => {
   try {
-    const response = await api.post('/todos/create/', todoData);
+    const response = await api.post('/create_todo/', todoData);
     return response.data;
   } catch (error) {
     console.error('Error creating todo:', error);
@@ -85,7 +85,7 @@ export const createTodo = async (todoData) => {
  */
 export const updateTodo = async (id, todoData) => {
   try {
-    const response = await api.put(`/todos/${id}/update/`, todoData);
+    const response = await api.put(`/update_todo/${id}/`, todoData);
     return response.data;
   } catch (error) {
     console.error('Error updating todo:', error);
@@ -107,7 +107,7 @@ export const updateTodo = async (id, todoData) => {
 export const toggleTodo = async (id, completed) => {
   try {
     // PATCH only updates the specified fields (not the entire object)
-    const response = await api.patch(`/todos/${id}/partial/`, { completed });
+    const response = await api.patch(`/partial_update_todo/${id}/`, { completed });
     return response.data;
   } catch (error) {
     console.error('Error toggling todo:', error);
@@ -126,7 +126,7 @@ export const toggleTodo = async (id, completed) => {
  */
 export const deleteTodo = async (id) => {
   try {
-    await api.delete(`/todos/${id}/delete/`);
+    await api.delete(`/delete_todo/${id}/`);
   } catch (error) {
     console.error('Error deleting todo:', error);
     throw error;
